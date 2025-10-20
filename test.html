@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الخانة ت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+        
+        /* شريط التنقل */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+        
+        /* قسم تفاصيل الخانة */
+        .compartment-detail {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 1400px;
+        }
+        
+        .section-title {
+            color: #2a5298;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        /* تخطيط الصورة والمعدات */
+        .compartment-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .compartment-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* صورة الخانة التفاعلية */
+        .interactive-image-container {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .compartment-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* النقاط التفاعلية على الصورة */
+        .equipment-hotspot {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: rgba(255, 107, 107, 0.9);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .equipment-hotspot:hover {
+            background-color: rgba(255, 82, 82, 1);
+            transform: scale(1.2);
+        }
+        
+        .equipment-hotspot::after {
+            content: attr(data-title);
+            position: absolute;
+            bottom: 45px;
+            right: 50%;
+            transform: translateX(50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 20;
+        }
+        
+        .equipment-hotspot:hover::after {
+            opacity: 1;
+        }
+        
+        /* معلومات الخانة */
+        .compartment-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        .compartment-title {
+            font-size: 1.6rem;
+            color: #2a5298;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .status.full {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status.incomplete {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        /* قائمة المعدات */
+        .equipment-section {
+            margin-top: 20px;
+        }
+        
+        .equipment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .equipment-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .equipment-card.active {
+            border: 2px solid #2a5298;
+            background-color: #f0f7ff;
+        }
+        
+        .equipment-image {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            object-fit: cover;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #2a5298;
+        }
+        
+        .equipment-details {
+            flex: 1;
+        }
+        
+        .equipment-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2a5298;
+        }
+        
+        .equipment-serial {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .equipment-note {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .video-btn {
+            background: transparent;
+            border: none;
+            color: #d32f2f;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 5px;
+        }
+        
+        .video-btn:hover {
+            color: #b71c1c;
+        }
+        
+        /* المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            animation: modalSlideDown 0.4s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalSlideDown {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            background: none;
+            border: none;
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+        
+        .modal-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #2a5298;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: #2a5298;
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #2a5298;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #1e3c72;
+        }
+        
+        .btn-video {
+            background: #d32f2f;
+        }
+        
+        .btn-video:hover {
+            background: #b71c1c;
+        }
+        
+        /* التذييل */
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 30px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .compartment-detail {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .compartment-image {
+                height: 300px;
+            }
+            
+            .compartment-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .equipment-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .compartment-image {
+                height: 250px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">نظام جرد السيارات</div>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم تفاصيل الخانة -->
+    <div class="container">
+        <div class="compartment-detail">
+            <h2 class="section-title">تفاصيل الخانة</h2>
+            
+            <!-- تخطيط الصورة والمعدات -->
+            <div class="compartment-layout">
+                <!-- صورة الخانة التفاعلية -->
+                <div class="interactive-image-container">
+                    <img src=C:\Users\USER\OneDrive\Documents\GitHub\CD-Alkhor\open.jpg alt="صورة الخانة" class="compartment-image">
+                    
+                    <!-- النقاط التفاعلية على الصورة -->
+                    <div class="equipment-hotspot" style="top: 30%; right: 25%;" data-title="جهاز تنفس" data-equipment="1">1</div>
+                    <div class="equipment-hotspot" style="top: 45%; right: 45%;" data-title="طفاية باودر" data-equipment="2">2</div>
+                    <div class="equipment-hotspot" style="top: 60%; right: 65%;" data-title="مقص ومفك كهربائى " data-equipment="3">3</div>
+                    <div class="equipment-hotspot" style="top: 30%; right: 70%;" data-title="حقيبة إسعافات" data-equipment="4">4</div>
+                    
+                </div>
+                
+                <!-- معلومات الخانة -->
+                <div>
+                    <div class="compartment-info">
+                        <div>
+                            <h3 class="compartment-title">الخانة الخلفية</h3>
+                            
+                        </div>
+                        
+                    
+                    <div class="equipment-section">
+                        <h3>المعدات الموجودة في الخانة</h3>
+                        <p class="equipment-instruction">انقر على نقطة في الصورة أو على البطاقة لعرض التفاصيل</p>
+                        
+                        <!-- قائمة المعدات -->
+                        <div class="equipment-list">
+                            <!-- بطاقة المعدة 1 -->
+                            <div class="equipment-card" data-equipment="1">
+                                <div class="equipment-image">
+                                    <i class="fas fa-fire-extinguisher"></i>
+                                </div>
+                                <div class="equipment-details">
+                                    <div class="equipment-name">جهاز تنفس</div>
+                                   <div class="equipment-note">مكتملة - جاهزة للاستخدام</div>
+                                                  </div>
+                                <button class="video-btn" onclick="event.stopPropagation()">
+                                    
+                                </button>
+                            </div>
+                            
+                            <!-- بطاقة المعدة 2 -->
+                            <div class="equipment-card" data-equipment="2">
+                                <div class="equipment-image">
+                                    <i class="fas fa-tools"></i>
+                                                                        <i class="fas fa-fire-extinguisher"></i>
+
+                                </div>
+                                <div class="equipment-details">
+                                    <div class="equipment-name">طفاية باودر</div>
+                                    
+                                    <div class="equipment-note">مكتملة - جاهزة للاستخدام</div>
+                                </div>
+                                <button class="video-btn" onclick="event.stopPropagation()">
+                                    
+                                </button>
+                            </div>
+                            
+                            <!-- بطاقة المعدة 3 -->
+                            <div class="equipment-card" data-equipment="3">
+                                <div class="equipment-image">
+                                    <i class="fas fa-helmet-safety"></i>
+                                </div>
+                                <div class="equipment-details">
+                                    <div class="equipment-name">مقص ومفك كهربائى </div>
+                                   
+                                    <div class="equipment-note">بحاجة لاستبدال </div>
+                                </div>
+                                <button class="video-btn" onclick="event.stopPropagation()">
+                                    
+                                </button>
+                            </div>
+                            
+                            <!-- بطاقة المعدة 4 -->
+                            <div class="equipment-card" data-equipment="4">
+                                <div class="equipment-image">
+                                    <i class="fas fa-hand-holding-medical"></i>
+                                </div>
+                                <div class="equipment-details">
+                                    <div class="equipment-name">حقيبة إسعافات أولية</div>
+                                    
+                                </div>
+                                <button class="video-btn" onclick="event.stopPropagation()">
+                                    
+                                </button>
+                            </div>
+                            
+                            <!-- بطاقة المعدة 5 -->
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المودال -->
+    <div class="modal" id="equipmentModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            
+            <div class="modal-header">
+                <div class="modal-image" id="modalEquipmentImage">
+                    <i class="fas fa-fire-extinguisher"></i>
+                </div>
+                <div>
+                    <h3 class="modal-title" id="modalEquipmentName">جهاز تنفس </h3>
+                    <p id="modalEquipmentSerial">رقم التسلسل: EX-2023-001</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">الحالة</div>
+                        <div class="info-value" id="modalEquipmentStatus">سليمة</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">آخر فحص</div>
+                        <div class="info-value" id="modalEquipmentLastCheck">15/10/2023</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">الخانة</div>
+                        <div class="info-value" id="modalEquipmentLocation">خانة 3 - أدوات إطفاء</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-value" id="modalEquipmentResponsible">أحمد محمد</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">الوصف</div>
+                    <div class="info-value" id="modalEquipmentDescription">
+                        طفاية حريق من نو
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">الملاحظات</div>
+                    <div class="info-value" id="modalEquipmentNotes">
+                        تم فحص الضغط وتغيير الختم الشهر الماضي. جاهزة للاستخدام.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-video" id="modalVideoBtn">
+                    <i class="fas fa-video"></i> تشغيل الفيديو التعليمي
+                </button>
+                <button class="btn" id="modalEditBtn">
+                    <i class="fas fa-edit"></i> تعديل المعلومات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    
+    <script>
+        // بيانات المعدات (يمكن استبدالها ببيانات حقيقية من قاعدة البيانات)
+        const equipmentData = {
+            1: {
+                name: "جهاز تنفس ",
+                serial: "EX-2023-001",
+                status: "سليمة",
+                lastCheck: "15/10/2025",
+                location: " الخانة الخلفية   ",
+
+                description: "     جهاز تنفس يستخدم في الحالات الطارئة ",
+
+                videoUrl: "https://example.com/video1"
+            },
+            2: {name: "طفاية الباودر  ",
+                serial: "EX-2023-001",
+                status: "سليمة",
+                lastCheck: "15/10/2025",
+                location: " الخانة الخلفية   ",
+
+                description: "     طفاية الباودر  يستخدم في الحالات الطارئة ",
+
+                videoUrl: "https://example.com/video1"
+            },
+            3: {name: "جهاز تنفس ",
+                serial: "EX-2023-001",
+                status: "سليمة",
+                lastCheck: "15/10/2025",
+                location: " الخانة الخلفية   ",
+
+                description: "     جهاز تنفس يستخدم في الحالات الطارئة ",
+
+                videoUrl: "https://example.com/video1"
+            },
+            4: {name: "المقص و المفك  ",
+                serial: "EX-2023-001",
+                status: "سليمة",
+                lastCheck: "15/10/2025",
+                location: " الخانة الخلفية   ",
+
+                description: "     المقص و المفك يستخدم في بلاغات الانقاذ   ",
+
+                videoUrl: "https://example.com/video1"
+            },
+            
+        };
+        
+        // عناصر DOM
+        const equipmentCards = document.querySelectorAll('.equipment-card');
+        const equipmentHotspots = document.querySelectorAll('.equipment-hotspot');
+        const equipmentModal = document.getElementById('equipmentModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalVideoBtn = document.getElementById('modalVideoBtn');
+        
+        // فتح المودال عند النقر على بطاقة المعدة أو النقطة التفاعلية
+        function openEquipmentModal(equipmentId) {
+            const equipment = equipmentData[equipmentId];
+            
+            if (equipment) {
+                // تحديث محتوى المودال
+                document.getElementById('modalEquipmentName').textContent = equipment.name;
+                document.getElementById('modalEquipmentSerial').textContent = `رقم التسلسل: ${equipment.serial}`;
+                document.getElementById('modalEquipmentStatus').textContent = equipment.status;
+                document.getElementById('modalEquipmentLastCheck').textContent = equipment.lastCheck;
+                document.getElementById('modalEquipmentLocation').textContent = equipment.location;
+                document.getElementById('modalEquipmentResponsible').textContent = equipment.responsible;
+                document.getElementById('modalEquipmentDescription').textContent = equipment.description;
+                document.getElementById('modalEquipmentNotes').textContent = equipment.notes;
+                
+                // تحديث الأيقونة
+                const modalImage = document.getElementById('modalEquipmentImage');
+                modalImage.innerHTML = `<i class="${equipment.icon}"></i>`;
+                
+                // تحديث رابط الفيديو
+                modalVideoBtn.onclick = function() {
+                    window.open(equipment.videoUrl, '_blank');
+                };
+                
+                // إزالة النشط من جميع البطاقات
+                equipmentCards.forEach(card => {
+                    card.classList.remove('active');
+                });
+                
+                // إضافة النشط للبطاقة المحددة
+                const activeCard = document.querySelector(`.equipment-card[data-equipment="${equipmentId}"]`);
+                if (activeCard) {
+                    activeCard.classList.add('active');
+                }
+                
+                // عرض المودال
+                equipmentModal.style.display = 'flex';
+            }
+        }
+        
+        // إضافة مستمعي الأحداث للبطاقات
+        equipmentCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const equipmentId = this.getAttribute('data-equipment');
+                openEquipmentModal(equipmentId);
+            });
+        });
+        
+        // إضافة مستمعي الأحداث للنقاط التفاعلية
+        equipmentHotspots.forEach(hotspot => {
+            hotspot.addEventListener('click', function() {
+                const equipmentId = this.getAttribute('data-equipment');
+                openEquipmentModal(equipmentId);
+            });
+        });
+        
+        // إغلاق المودال
+        closeModal.addEventListener('click', function() {
+            equipmentModal.style.display = 'none';
+        });
+        
+        // إغلاق المودال عند النقر خارج المحتوى
+        window.addEventListener('click', function(e) {
+            if (e.target === equipmentModal) {
+                equipmentModal.style.display = 'none';
+            }
+        });
+        
+        // زر التعديل في المودال
+        document.getElementById('modalEditBtn').addEventListener('click', function() {
+            alert('سيتم فتح نموذج تعديل معلومات المعدة');
+            // هنا يمكنك إضافة كود لفتح نموذج التعديل
+        });
+    </script>
+</body>
+</html>
